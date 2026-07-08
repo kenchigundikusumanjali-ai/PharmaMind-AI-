@@ -1,0 +1,6 @@
+[
+  {"id": 1, "name": "Paracetamol", "category": "Analgesic", "stock": 150, "price": 5.0},
+  {"id": 2, "name": "Amoxicillin", "category": "Antibiotic", "stock": 45, "price": 12.5},
+  {"id": 3, "name": "Cetirizine", "category": "Antihistamine", "stock": 80, "price": 8.0},
+  {"id": 4, "name": "Omeprazole", "category": "Antacid", "stock": 30, "price": 15.0}
+]

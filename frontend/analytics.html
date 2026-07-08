@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharma Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/analytics.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div>
+                <h1>Pharmacy Sales Analytics</h1>
+                <p>Real-time insights for inventory and sales performance</p>
+            </div>
+            <a href="../medical_store_system.html" class="back-link">Back to Main</a>
+        </header>
+
+        <section id="cards" class="cards summary-cards"></section>
+
+        <section class="charts-grid">
+            <div class="chart-card"><h3>Daily Sales Trend</h3><canvas id="dailySalesChart"></canvas></div>
+            <div class="chart-card"><h3>Weekly Revenue</h3><canvas id="weeklySalesChart"></canvas></div>
+            <div class="chart-card"><h3>Monthly Revenue</h3><canvas id="monthlyRevenueChart"></canvas></div>
+            <div class="chart-card"><h3>Inventory Value by Category</h3><canvas id="inventoryValueChart"></canvas></div>
+            <div class="chart-card"><h3>Category Sales</h3><canvas id="categorySalesChart"></canvas></div>
+            <div class="chart-card"><h3>Stock Status</h3><canvas id="stockStatusChart"></canvas></div>
+        </section>
+
+        <section class="forecast-summary cards"></section>
+
+        <section class="table-section">
+            <div class="panel">
+                <h3>Top Selling Medicines</h3>
+                <ul id="topMedicinesList"></ul>
+            </div>
+            <div class="panel">
+                <h3>Low Stock Medicines</h3>
+                <ul id="lowStockList"></ul>
+            </div>
+            <div class="panel">
+                <h3>Out of Stock Medicines</h3>
+                <ul id="outOfStockList"></ul>
+            </div>
+        </section>
+
+        <section class="panel forecast-panel">
+            <h3>ML Forecast & Reorder Recommendations</h3>
+            <div id="forecastRecommendations" class="forecast-list"></div>
+        </section>
+    </div>
+
+    <script src="/static/analytics.js"></script>
+</body>
+</html>

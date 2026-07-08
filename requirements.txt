@@ -1,0 +1,9 @@
+flask
+fastapi
+pandas
+numpy
+scikit-learn
+matplotlib
+opencv-python
+pytesseract
+python-dotenv
