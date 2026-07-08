@@ -6,6 +6,7 @@ from backend.analytics import (
     get_category_sales_data,
     get_daily_sales_data,
     get_inventory_value_data,
+    get_medicine_forecast_details,
     get_monthly_revenue_data,
     get_stock_status_data,
     get_top_medicines_data,
@@ -23,6 +24,14 @@ def summary():
 @analytics_bp.route('/api/analytics/forecast', methods=['GET'])
 def forecast():
     return jsonify(get_analytics_forecast())
+
+
+@analytics_bp.route('/api/analytics/forecast/details/<path:medicine_name>', methods=['GET'])
+def forecast_details(medicine_name):
+    details = get_medicine_forecast_details(medicine_name)
+    if details is None:
+        return jsonify({'error': 'Medicine forecast not found'}), 404
+    return jsonify(details)
 
 
 @analytics_bp.route('/api/analytics/charts/daily-sales', methods=['GET'])

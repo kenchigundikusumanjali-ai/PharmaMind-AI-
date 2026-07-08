@@ -15,6 +15,18 @@ async function loadAnalytics() {
       <div class="card"><h3>Out of Stock</h3><div class="value">${summary.out_of_stock_count}</div></div>
     `;
 
+    const aiInsights = document.getElementById('aiInsights');
+    aiInsights.innerHTML = `
+      <div class="card"><h3>Predicted Demand</h3><div class="value">${summary.predicted_demand}</div></div>
+      <div class="card"><h3>Suggested Reorder</h3><div class="value">${summary.suggested_reorder_quantity}</div></div>
+      <div class="card"><h3>Low Stock Risk</h3><div class="value">${summary.low_stock_risk}%</div><div class="meta">${summary.low_stock_risk_level}</div></div>
+      <div class="card"><h3>Near Expiry</h3><div class="value">${summary.near_expiry_count}</div></div>
+      <div class="card"><h3>Top Seller</h3><div class="value">${summary.top_selling_medicines.length ? summary.top_selling_medicines[0].medicine_name : 'N/A'}</div></div>
+    `;
+
+    const businessList = document.getElementById('businessInsightsList');
+    businessList.innerHTML = summary.business_insights.map(item => `<li>${item}</li>`).join('');
+
     const topMedicines = summary.top_selling_medicines;
     document.getElementById('topMedicinesList').innerHTML = topMedicines.map(item => `<li>${item.medicine_name} — ${item.total_qty} units ($${item.total_revenue.toFixed(2)})</li>`).join('');
     document.getElementById('lowStockList').innerHTML = summary.low_stock_medicines.map(item => `<li>${item.name} — ${item.stock} left</li>`).join('');
@@ -38,6 +50,7 @@ async function loadAnalytics() {
     renderChart('stockStatusChart', 'doughnut', stockStatus.labels, stockStatus.values, 'Stock Status');
 
     renderForecastRecommendations(forecast);
+    renderForecastSummaryLink();
   } catch (error) {
     console.error('Analytics load failed:', error);
   }
@@ -113,6 +126,13 @@ function renderForecastRecommendations(forecast) {
       `).join('')}
     </div>
   `;
+}
+
+function renderForecastSummaryLink() {
+  const reportPanel = document.querySelector('.report-actions');
+  if (reportPanel) {
+    reportPanel.innerHTML = `<a href="/analytics/forecast-details" class="report-link">Open Forecast Details</a>`;
+  }
 }
 
 window.addEventListener('DOMContentLoaded', loadAnalytics);

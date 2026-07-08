@@ -22,12 +22,17 @@ def ensure_db_ready():
 
 @app.route('/')
 def home():
-    return jsonify({"message": "PharmaMind AI backend is running"})
+    return send_file(PROJECT_ROOT / 'medical_store_system.html')
 
 
 @app.route('/analytics')
 def analytics_page():
     return send_file(FRONTEND_DIR / 'analytics.html')
+
+
+@app.route('/analytics/forecast-details')
+def analytics_forecast_details_page():
+    return send_file(FRONTEND_DIR / 'forecast_details.html')
 
 
 if __name__ == '__main__':

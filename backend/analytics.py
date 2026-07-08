@@ -4,6 +4,13 @@ from backend.database import get_connection
 from ml.forecasting import forecast_demand
 
 
+def _parse_expiry_date(expiry_string):
+    try:
+        return datetime.strptime(expiry_string, '%Y-%m-%d').date()
+    except Exception:
+        return None
+
+
 def get_analytics_summary():
     conn = get_connection()
     today = datetime.now().date()
@@ -40,11 +47,48 @@ def get_analytics_summary():
     out_of_stock_items = conn.execute(
         'SELECT name, stock FROM medicines WHERE stock = 0 ORDER BY name'
     ).fetchall()
+    expiry_rows = conn.execute(
+        'SELECT name, category, stock, price, expiry FROM medicines WHERE expiry IS NOT NULL AND expiry != "" ORDER BY expiry'
+    ).fetchall()
 
     conn.close()
 
     forecast = forecast_demand()
     total_predicted_demand = forecast.get('total_predicted_7_day_demand', 0)
+    suggested_reorder = sum(item['suggested_reorder_quantity'] for item in forecast.get('forecasts', []))
+    reorder_alerts = forecast.get('reorder_alert_count', 0)
+    depletion_alerts = forecast.get('depletion_alert_count', 0)
+    insights = forecast.get('urgent_reorder_suggestions', [])
+
+    near_expiry_medicines = []
+    for row in expiry_rows:
+        expiry_date = _parse_expiry_date(row['expiry'])
+        if expiry_date is None:
+            continue
+        days_to_expiry = (expiry_date - today).days
+        if 0 <= days_to_expiry <= 30:
+            near_expiry_medicines.append({
+                'name': row['name'],
+                'category': row['category'],
+                'stock': row['stock'],
+                'expiry': row['expiry'],
+                'days_to_expiry': days_to_expiry,
+            })
+
+    low_stock_risk = round((low_stock_count / total_medicines) * 100, 1) if total_medicines else 0.0
+    if low_stock_risk >= 40:
+        low_stock_risk_level = 'High'
+    elif low_stock_risk >= 20:
+        low_stock_risk_level = 'Medium'
+    else:
+        low_stock_risk_level = 'Low'
+
+    summary_insights = [
+        f"{low_stock_count} medicines are low on stock.",
+        f"{len(near_expiry_medicines)} medicines expire in the next 30 days.",
+        f"{reorder_alerts} medicines require reorder attention.",
+        f"{top_selling[0]['medicine_name']} is currently the top seller." if top_selling else 'No sales data available.'
+    ]
 
     return {
         'today_sales': round(float(today_sales or 0), 2),
@@ -65,16 +109,30 @@ def get_analytics_summary():
         'total_inventory_value': round(float(inventory_value or 0), 2),
         'total_medicines': total_medicines,
         'low_stock_count': low_stock_count,
+        'low_stock_risk': low_stock_risk,
+        'low_stock_risk_level': low_stock_risk_level,
         'out_of_stock_count': out_of_stock,
         'predicted_demand': total_predicted_demand,
-        'reorder_alert_count': forecast.get('reorder_alert_count', 0),
-        'depletion_alert_count': forecast.get('depletion_alert_count', 0),
-        'reorder_recommendations': forecast.get('urgent_reorder_suggestions', []),
+        'suggested_reorder_quantity': suggested_reorder,
+        'reorder_alert_count': reorder_alerts,
+        'depletion_alert_count': depletion_alerts,
+        'near_expiry_count': len(near_expiry_medicines),
+        'near_expiry_medicines': near_expiry_medicines,
+        'reorder_recommendations': insights,
+        'business_insights': summary_insights,
     }
 
 
 def get_analytics_forecast():
     return forecast_demand()
+
+
+def get_medicine_forecast_details(medicine_name):
+    forecast = forecast_demand()
+    for item in forecast.get('forecasts', []):
+        if item['medicine_name'].lower() == medicine_name.lower():
+            return item
+    return None
 
 
 def get_daily_sales_data():

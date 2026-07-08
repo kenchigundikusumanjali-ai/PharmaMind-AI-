@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forecast Details</title>
+    <link rel="stylesheet" href="/static/analytics.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div>
+                <h1>Forecast Details</h1>
+                <p>Medicine-level demand and reorder predictions</p>
+            </div>
+            <a href="/analytics" class="back-link">Back to Analytics</a>
+        </header>
+
+        <section class="panel forecast-details-panel">
+            <div class="forecast-form">
+                <label for="medicineSelect">Select Medicine</label>
+                <select id="medicineSelect" class="select-input"></select>
+            </div>
+            <div id="forecastDetailCard" class="card forecast-detail-card">
+                <h3>Forecast Summary</h3>
+                <div id="forecastSummaryContent"></div>
+            </div>
+        </section>
+
+        <section class="chart-card forecast-chart-card">
+            <h3>7-Day Forecast</h3>
+            <canvas id="medicineForecastChart"></canvas>
+        </section>
+    </div>
+
+    <script src="/static/forecast_details.js"></script>
+</body>
+</html>
