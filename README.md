@@ -74,7 +74,7 @@ Medical_Store
 Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/kenchigundikusumanjali-ai/PharmaMind-AI-
 ```
 
 Install dependencies
