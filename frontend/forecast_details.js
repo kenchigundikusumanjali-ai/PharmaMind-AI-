@@ -10,6 +10,17 @@ async function loadForecastDetails() {
       return;
     }
 
+    // Check for medicine parameter in URL
+    const params = new URLSearchParams(window.location.search);
+    const selectedMedicine = params.get('medicine');
+    if (selectedMedicine) {
+      const decodedMedicine = decodeURIComponent(selectedMedicine);
+      const exists = medicines.some(item => item.medicine_name === decodedMedicine);
+      if (exists) {
+        select.value = decodedMedicine;
+      }
+    }
+
     function renderDetails(name) {
       const details = medicines.find(item => item.medicine_name === name);
       if (!details) return;

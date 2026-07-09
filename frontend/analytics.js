@@ -113,7 +113,7 @@ function renderForecastRecommendations(forecast) {
     </div>
     <div class="mt-6 space-y-4">
       ${forecast.urgent_reorder_suggestions.map(item => `
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 cursor-pointer hover:bg-slate-100 transition" onclick="navigateToForecastDetails('${encodeURIComponent(item.medicine_name)}')">
           <div class="flex justify-between items-center mb-2">
             <div>
               <div class="font-semibold">${item.medicine_name}</div>
@@ -126,6 +126,10 @@ function renderForecastRecommendations(forecast) {
       `).join('')}
     </div>
   `;
+}
+
+function navigateToForecastDetails(medicineName) {
+  window.location.href = `/analytics/forecast-details?medicine=${medicineName}`;
 }
 
 function renderForecastSummaryLink() {
