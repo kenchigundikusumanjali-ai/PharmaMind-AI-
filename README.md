@@ -1,35 +1,128 @@
-# PharmaMind AI
+# PharmaMind AI – Intelligent Pharmacy Management System
 
-## Project Summary
-This project starts from the current HTML page as a micro-version MVP and grows into an AI-powered pharmacy management platform.
+## Project Overview
 
-## Main Idea
-Keep [medical_store_system.html](medical_store_system.html) exactly as the frontend prototype. Build the rest of the system in separate modules:
-- backend for APIs and data handling
-- ml for forecasting and prediction logic
-- ai for chatbot and document intelligence
-- docs and reports for project documentation
+PharmaMind AI is a smart pharmacy management system developed using Flask, HTML, CSS, JavaScript, SQLite, and Machine Learning.
+
+The project helps manage medicine inventory, billing, checkout, sales analytics, and demand forecasting through an interactive dashboard.
+
+---
+
+## Features
+
+- Inventory Management
+- Medicine Database
+- Billing System
+- Checkout Module
+- Sales Analytics Dashboard
+- Business Summary Report
+- Machine Learning Demand Forecasting
+- Forecast Details
+- Low Stock Detection
+- Reorder Recommendation
+- Interactive Charts
+- Flask REST APIs
+- SQLite Database
+
+---
+
+## Technology Stack
+
+Frontend
+- HTML
+- CSS
+- JavaScript
+- Chart.js
+
+Backend
+- Python
+- Flask
+
+Database
+- SQLite
+
+Machine Learning
+- Python
+- Linear Regression
+- Demand Forecasting
+
+---
 
 ## Project Structure
-- [medical_store_system.html](medical_store_system.html): MVP micro version
-- [backend](backend): Flask backend services
-- [frontend](frontend): optional future UI expansion
-- [ml](ml): forecasting and prediction modules
-- [ai](ai): AI assistants and document support
-- [data](data): sample data files
-- [docs](docs): requirements and architecture docs
-- [reports](reports): planning and project reports
-- [tests](tests): future test cases
 
-## Development Approach
-1. Keep the current HTML as the MVP.
-2. Do not merge all future features into the HTML file.
-3. Build modular backend, AI, and ML components around it.
-4. Connect them step by step for a professional project flow.
+```
+Medical_Store
+│
+├── backend/
+├── frontend/
+├── database/
+├── data/
+├── ml/
+├── docs/
+├── reports/
+├── src/
+├── tests/
+├── uploads/
+├── medical_store_system.html
+└── README.md
+```
 
-## Suggested Tech Stack
-- Frontend: HTML, CSS, JavaScript, Tailwind CSS
-- Backend: Python Flask/FastAPI
-- Database: SQLite or PostgreSQL
-- AI/ML: pandas, numpy, scikit-learn
-- Document AI: Tesseract or Azure Document Intelligence
+---
+
+## Installation
+
+Clone the repository
+
+```bash
+git clone <repository-url>
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application
+
+```bash
+python -m backend.app
+```
+
+Open
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+## Dashboard Modules
+
+- Inventory
+- Billing
+- Checkout
+- Analytics Dashboard
+- Forecast Details
+- ML Forecasting
+- Business Summary
+
+---
+
+## Future Scope
+
+- OCR Prescription Scanner
+- AI Chatbot
+- Medicine Recommendation Engine
+- Advanced Machine Learning
+- Cloud Deployment
+
+---
+
+## Author
+
+**Kusumanjali Kenchigundi**
+
+Diploma in Information Technology
+
+Learning Project
